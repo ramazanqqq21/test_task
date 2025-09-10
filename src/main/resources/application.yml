@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+
+scoring:
+  baseUrl: http://localhost:${server.port}
+  path: /api/score
+
+
+logging:
+  level:
+    root: INFO
+    org.springframework.ws.server.MessageTracing: DEBUG

@@ -1,0 +1,14 @@
+
+target/
+*.iml
+.idea/
+*.log
+.classpath
+.project
+.settings/
+.vscode/
+.DS_Store
+# build tools
+.mvn/wrapper/maven-wrapper.jar
+# OS junk
+Thumbs.db

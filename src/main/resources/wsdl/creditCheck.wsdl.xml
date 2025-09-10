@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:sch="http://example.com/credit" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://example.com/credit" targetNamespace="http://example.com/credit">
+  <wsdl:types>
+    <xs:schema xmlns="http://example.com/credit" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://example.com/credit">
+
+    <xs:simpleType name="IINType">
+        <xs:restriction base="xs:string">
+            <xs:length value="12"/>
+            <xs:pattern value="\d{12}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="CreditCheckRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="requestId" type="xs:string"/>
+                <xs:element name="iin" type="IINType"/>
+                <xs:element name="firstName" type="xs:string"/>
+                <xs:element name="lastName" type="xs:string"/>
+                <xs:element name="amount" type="xs:decimal"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreditCheckResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="requestId" type="xs:string"/>
+                <xs:element name="decision" type="xs:string"/>
+                <xs:element name="score" type="xs:int"/>
+                <xs:element minOccurs="0" name="comment" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="CreditCheckRequest">
+    <wsdl:part element="tns:CreditCheckRequest" name="CreditCheckRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CreditCheckResponse">
+    <wsdl:part element="tns:CreditCheckResponse" name="CreditCheckResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="CreditCheckPort">
+    <wsdl:operation name="CreditCheck">
+      <wsdl:input message="tns:CreditCheckRequest" name="CreditCheckRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:CreditCheckResponse" name="CreditCheckResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="CreditCheckPortSoap11" type="tns:CreditCheckPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="CreditCheck">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="CreditCheckRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="CreditCheckResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CreditCheckPortService">
+    <wsdl:port binding="tns:CreditCheckPortSoap11" name="CreditCheckPortSoap11">
+      <soap:address location="http://localhost:8080/ws"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
